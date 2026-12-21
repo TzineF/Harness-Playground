@@ -26,7 +26,7 @@ class Library:
     def checkout(self, isbn, member):
         if isbn not in self.books:
             raise LoanError(f"Unknown book {isbn}")
-        if self.books[isbn]["copies"] < 0:
+        if self.books[isbn]["copies"] <= 0:
             raise LoanError("No copies left")
         loans = self.loans.setdefault(member, [])
         if len(loans) > MAX_LOANS:
